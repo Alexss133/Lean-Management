@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lean Management | Presentación Web</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg2: #0f1e33;
+      --card: rgba(255,255,255,0.08);
+      --card-border: rgba(255,255,255,0.12);
+      --text: #eef4ff;
+      --muted: #b9c6dd;
+      --accent: #4ade80;
+      --accent2: #38bdf8;
+      --accent3: #facc15;
+      --shadow: 0 18px 40px rgba(0,0,0,0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(56,189,248,0.18), transparent 30%),
+        radial-gradient(circle at top right, rgba(74,222,128,0.12), transparent 25%),
+        linear-gradient(135deg, var(--bg), var(--bg2));
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: auto;
+    }
+
+    header {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: 40px 0;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--accent);
+      font-weight: bold;
+      margin-bottom: 18px;
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 5vw, 4.8rem);
+      line-height: 1.05;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 700px;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-weight: bold;
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #22c55e);
+      color: #052814;
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.08);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .btn:hover { transform: translateY(-3px) scale(1.02); }
+
+    .hero-panel {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .hero-panel h3 {
+      color: var(--accent2);
+      margin-bottom: 14px;
+      font-size: 1.4rem;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.06);
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.8rem;
+      color: var(--accent3);
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 16px;
+      font-size: 2.2rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--muted);
+      max-width: 800px;
+      margin: 0 auto 38px;
+    }
+
+    .objective {
+      background: linear-gradient(135deg, rgba(74,222,128,0.15), rgba(56,189,248,0.12));
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 26px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .objective h2 {
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 22px;
+      margin-top: 36px;
+    }
+
+    .card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), transparent 45%);
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(74,222,128,0.45);
+      box-shadow: 0 22px 45px rgba(0,0,0,0.34);
+    }
+
+    .icon {
+      font-size: 2.2rem;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+      color: white;
+    }
+
+    .card h4 {
+      color: var(--accent2);
+      margin-bottom: 14px;
+      font-size: 1rem;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .card li { margin-bottom: 8px; }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 36px;
+    }
+
+    .step {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .step span {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-size: 1.8rem;
+    }
+
+    .results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 18px;
+      margin-top: 34px;
+    }
+
+    .result-box {
+      background: linear-gradient(135deg, rgba(255,255,255,0.09), rgba(255,255,255,0.05));
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 22px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform .25s ease;
+    }
+
+    .result-box:hover { transform: scale(1.03); }
+
+    .result-box div {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .quote {
+      margin-top: 20px;
+      background: linear-gradient(135deg, rgba(250,204,21,0.16), rgba(56,189,248,0.12));
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 28px;
+      padding: 40px 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .quote blockquote {
+      font-size: clamp(1.2rem, 2.2vw, 1.8rem);
+      font-style: italic;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    footer {
+      padding: 30px 0 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .glow {
+      position: fixed;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: .18;
+      z-index: -1;
+    }
+
+    .glow.one { background: #38bdf8; top: 6%; left: -5%; }
+    .glow.two { background: #4ade80; bottom: 8%; right: -5%; }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; }
+      .process { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      header { min-height: auto; padding-top: 60px; }
+      .process { grid-template-columns: 1fr; }
+      .mini-stats { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; }
+      .btn { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+
+  <header>
+    <div class="container hero">
+      <div>
+        <div class="pill">Productividad Empresarial · Lean Management</div>
+        <h1>4 principios para mejorar la productividad</h1>
+        <p>
+          Lean Management es una filosofía de gestión que busca crear valor para el cliente
+          eliminando desperdicios y mejorando continuamente los procesos.
+        </p>
+        <div class="hero-actions">
+          <a href="#principios" class="btn btn-primary">Ver principios</a>
+          <a href="#resultado" class="btn btn-secondary">Ver resultados</a>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <h3>🎯 Objetivo Lean</h3>
+        <p>
+          Lograr más eficiencia, mejor calidad y mayor competitividad sin trabajar más,
+          sino trabajando mejor.
+        </p>
+        <div class="mini-stats">
+          <div class="stat"><strong>4</strong> principios clave</div>
+          <div class="stat"><strong>1</strong> meta central</div>
+          <div class="stat"><strong>0</strong> desperdicios ideales</div>
+          <div class="stat"><strong>∞</strong> mejora continua</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="container">
+      <div class="objective">
+        <h2>💡 ¿Qué busca Lean Management?</h2>
+        <p>
+          Crear valor para el cliente usando procesos más ágiles, ordenados, eficientes y con menos errores.
+        </p>
+      </div>
+    </section>
+
+    <section class="container" id="principios">
+      <h2 class="section-title">Los 4 principios Lean</h2>
+      <p class="section-subtitle">
+        Cada principio ayuda a reducir desperdicios, mejorar el flujo de trabajo y fortalecer la productividad dentro de la empresa.
+      </p>
+
+      <div class="cards">
+        <article class="card">
+          <div class="icon">📦</div>
+          <h3>1. Pull</h3>
+          <h4>Sistema de arrastre</h4>
+          <ul>
+            <li>Producir solo cuando el cliente lo solicita.</li>
+            <li>Evita sobreproducción.</li>
+            <li>Reduce inventarios.</li>
+            <li>Optimiza recursos.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="icon">🔄</div>
+          <h3>2. One Piece Flow</h3>
+          <h4>Flujo de una pieza</h4>
+          <ul>
+            <li>Procesar una unidad a la vez.</li>
+            <li>Reduce tiempos de espera.</li>
+            <li>Disminuye trabajo en proceso.</li>
+            <li>Mejora la calidad.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="icon">⏱</div>
+          <h3>3. Takt</h3>
+          <h4>Ritmo de producción</h4>
+          <ul>
+            <li>Ajustar la producción al ritmo de la demanda del cliente.</li>
+            <li>Genera un flujo equilibrado.</li>
+            <li>Mejora la coordinación.</li>
+            <li>Aumenta la flexibilidad.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="icon">✅</div>
+          <h3>4. Zero Defects</h3>
+          <h4>Cero defectos</h4>
+          <ul>
+            <li>Detectar y corregir errores inmediatamente.</li>
+            <li>Previene fallas en el proceso.</li>
+            <li>Reduce retrabajo.</li>
+            <li>Aumenta la calidad final.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2 class="section-title">🧭 Cómo funciona en la práctica</h2>
+      <p class="section-subtitle">
+        Lean no es una idea aislada: es una secuencia lógica para producir mejor y con menos desperdicio.
+      </p>
+
+      <div class="process">
+        <div class="step"><span>📦</span><h3>Pull</h3><p>Producir según demanda.</p></div>
+        <div class="step"><span>🔄</span><h3>Flow</h3><p>Avanzar una unidad a la vez.</p></div>
+        <div class="step"><span>⏱</span><h3>Takt</h3><p>Seguir el ritmo del cliente.</p></div>
+        <div class="step"><span>✅</span><h3>Zero Defects</h3><p>Corregir fallas al instante.</p></div>
+      </div>
+    </section>
+
+    <section class="container" id="resultado">
+      <h2 class="section-title">🔄 Resultado: Mejora Continua</h2>
+      <p class="section-subtitle">
+        Cuando estos principios se aplican juntos, la empresa mejora su desempeño de forma constante.
+      </p>
+
+      <div class="results">
+        <div class="result-box"><div>📈</div><h3>Aumentar productividad</h3></div>
+        <div class="result-box"><div>💰</div><h3>Reducir costos</h3></div>
+        <div class="result-box"><div>⭐</div><h3>Mejorar la calidad</h3></div>
+        <div class="result-box"><div>🚀</div><h3>Mantener competitividad</h3></div>
+      </div>
+
+      <div class="quote">
+        <blockquote>
+          “Lean Management no busca trabajar más, sino trabajar mejor eliminando desperdicios y generando valor para el cliente.”
+        </blockquote>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Presentación web educativa sobre Lean Management · Lista para convertir en PDF o exponer en clase
+  </footer>
+</body>
+</html>
